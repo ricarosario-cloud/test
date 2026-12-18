@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KINETIC / STILL — Journal of Spatial Form & Material Culture</title>
+    
+    <!-- Google Fonts: Cormorant Garamond (Refined Editorial Serif), Inter (Clean Sans), JetBrains Mono (Metadata) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        paper: '#F7F5F0',
+                        paperAlt: '#EFECE5',
+                        ink: '#161615',
+                        inkMuted: '#5C5A55',
+                        inkLine: '#DCD8CF',
+                        night: '#121211',
+                        nightAlt: '#1A1A18',
+                        nightText: '#EAE6DF',
+                        nightMuted: '#9A968E',
+                        nightLine: '#2B2A27',
+                        terracotta: '#9E472A',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Editorial micro-typography & smooth transitions */
+        body {
+            font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Drop cap styling for longform essays */
+        .drop-cap::first-letter {
+            float: left;
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 4.5rem;
+            line-height: 0.82;
+            padding-top: 0.2rem;
+            padding-right: 0.65rem;
+            padding-bottom: 0.1rem;
+            font-weight: 500;
+        }
+
+        /* Custom subtle scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(120, 117, 110, 0.3);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(120, 117, 110, 0.5);
+        }
+
+        /* Editorial image treatment */
+        .editorial-img {
+            filter: grayscale(18%) contrast(103%);
+            transition: filter 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .editorial-img {
+            filter: grayscale(0%) contrast(100%);
+            transform: scale(1.02);
+        }
+
+        /* Reading Progress Bar */
+        #progress-bar {
+            transform-origin: 0% 50%;
+            transition: transform 0.1s ease-out;
+        }
+    </style>
+</head>
+
+<body class="bg-paper text-ink dark:bg-night dark:text-nightText transition-colors duration-300 selection:bg-ink selection:text-paper dark:selection:bg-nightText dark:selection:text-night">
+
+    <!-- Top Reading Progress Hairline -->
+    <div class="fixed top-0 left-0 right-0 h-[2px] z-50 pointer-events-none bg-transparent">
+        <div id="progress-bar" class="h-full bg-ink dark:bg-nightText scale-x-0"></div>
+    </div>
+
+    <!-- Sticky Minimalist Navigation Header -->
+    <header class="sticky top-0 z-40 bg-paper/90 dark:bg-night/90 backdrop-blur-md border-b border-inkLine dark:border-nightLine transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-12 items-center h-16">
+                
+                <!-- Issue Metadata (Left) -->
+                <div class="col-span-6 md:col-span-4 flex items-center space-x-3">
+                    <span class="inline-block w-2 h-2 rounded-full bg-terracotta"></span>
+                    <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-inkMuted dark:text-nightMuted">
+                        Issue 14 <span class="hidden sm:inline">— Winter 2026</span>
+                    </span>
+                </div>
+
+                <!-- Masthead Wordmark (Center) -->
+                <div class="col-span-6 md:col-span-4 text-right md:text-center">
+                    <a href="#top" class="font-serif text-xl sm:text-2xl tracking-[0.12em] uppercase font-medium hover:opacity-75 transition-opacity">
+                        Kinetic <span class="italic font-normal text-inkMuted dark:text-nightMuted">/</span> Still
+                    </a>
+                </div>
+
+                <!-- Navigation & Ink Toggle (Right) -->
+                <nav class="hidden md:flex md:col-span-4 items-center justify-end space-x-7 text-xs uppercase tracking-[0.14em]">
+                    <a href="#lead-essay" class="hover:text-terracotta transition-colors">Lead Essay</a>
+                    <a href="#index" class="hover:text-terracotta transition-colors">Archive</a>
+                    <a href="#colophon" class="hover:text-terracotta transition-colors">Colophon</a>
+                    
+                    <!-- Light / Ink Mode Button -->
+                    <button id="theme-toggle" aria-label="Toggle Paper and Ink reading mode" class="flex items-center space-x-1.5 px-2.5 py-1 rounded border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-colors font-mono text-[10px]">
+                        <span id="theme-dot" class="w-2 h-2 rounded-full bg-ink dark:bg-nightText transition-colors"></span>
+                        <span id="theme-label">INK</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- Mobile Sub-navigation bar -->
+            <div class="flex md:hidden items-center justify-between py-2.5 border-t border-inkLine/60 dark:border-nightLine/60 text-[11px] uppercase tracking-[0.14em]">
+                <div class="flex space-x-5">
+                    <a href="#lead-essay" class="hover:text-terracotta">Essay</a>
+                    <a href="#index" class="hover:text-terracotta">Index</a>
+                    <a href="#colophon" class="hover:text-terracotta">Colophon</a>
+                </div>
+                <button id="theme-toggle-mobile" class="flex items-center space-x-1.5 px-2 py-0.5 rounded border border-inkLine dark:border-nightLine font-mono text-[10px]">
+                    <span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-nightText"></span>
+                    <span id="theme-label-mobile">INK MODE</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Editorial Container -->
+    <main id="top" class="max-w-7xl mx-auto px-4 sm:px-8">
+
+        <!-- Masthead Sub-Banner / Issue Manifesto -->
+        <section class="py-10 sm:py-14 border-b border-inkLine dark:border-nightLine">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-baseline">
+                <div class="md:col-span-3 font-mono text-xs uppercase tracking-[0.15em] text-inkMuted dark:text-nightMuted">
+                    Editorial Monograph<br>
+                    ISSN 2791-048X
+                </div>
+                <div class="md:col-span-6">
+                    <p class="font-serif text-2xl sm:text-3xl leading-snug text-ink dark:text-nightText">
+                        An independent quarterly examining quiet architecture, tactile objects, and the poetics of unhurried space.
+                    </p>
+                </div>
+                <div class="md:col-span-3 md:text-right font-mono text-xs text-inkMuted dark:text-nightMuted">
+                    Zurich / Kyoto / Kyoto-fu<br>
+                    Published Quarterly
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 1: FEATURED LEAD ESSAY -->
+        <article id="lead-essay" class="py-12 sm:py-20 border-b border-inkLine dark:border-nightLine">
+            
+            <!-- Lead Essay Header Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-12">
+                <div class="lg:col-span-7 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-6">
+                            <span class="font-mono text-xs uppercase tracking-[0.16em] px-2.5 py-1 rounded bg-paperAlt dark:bg-nightAlt border border-inkLine dark:border-nightLine">
+                                Lead Essay — No. 01
+                            </span>
+                            <span class="font-mono text-xs text-inkMuted dark:text-nightMuted">11 Min Read</span>
+                        </div>
+                        
+                        <h1 class="font-serif text-4xl sm:text-6xl lg:text-[4.25rem] leading-[1.04] tracking-tight font-normal mb-6">
+                            The Architecture of Quietude: <span class="italic">Stone, Shadow &amp; Unhurried Time</span>
+                        </h1>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-inkMuted dark:text-nightMuted leading-relaxed max-w-2xl font-light">
+                        In an era governed by visual noise and frictionless glass, a new generation of spatial practitioners is returning to raw lime, weathered timber, and acoustic stillness as acts of cultural resistance.
+                    </p>
+                </div>
+
+                <!-- Lead Visual Frame -->
+                <div class="lg:col-span-5">
+                    <figure class="group relative overflow-hidden rounded bg-paperAlt dark:bg-nightAlt border border-inkLine dark:border-nightLine">
+                        <div class="aspect-[4/5] overflow-hidden">
+                            <img 
+                                src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=85" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x1000/EFECE5/161615?text=Architectural+Study+I';"
+                                alt="Sunlight casting sharp geometric shadows across a minimalist plaster room" 
+                                class="w-full h-full object-cover editorial-img"
+                            >
+                        </div>
+                        <figcaption class="p-3.5 border-t border-inkLine dark:border-nightLine flex justify-between items-center font-mono text-[11px] text-inkMuted dark:text-nightMuted">
+                            <span>Fig 1.1 — Atelier Vals, Graubünden</span>
+                            <span>35mm Silver Gelatin</span>
+                        </figcaption>
+                    </figure>
+                </div>
+            </div>
+
+            <!-- Hairline Metadata Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 py-4 px-1 border-y border-inkLine dark:border-nightLine mb-12 font-mono text-xs">
+                <div>
+                    <span class="block text-[10px] uppercase tracking-widest text-inkMuted dark:text-nightMuted mb-0.5">Written By</span>
+                    <span>Clara Lindqvist</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-widest text-inkMuted dark:text-nightMuted mb-0.5">Photography</span>
+                    <span>Kenji Takahashi</span>
+                </div>
+                <div>
+                    <span class="block text-[10px] uppercase tracking-widest text-inkMuted dark:text-nightMuted mb-0.5">Discipline</span>
+                    <span>Spatial Theory</span>
+                </div>
+                <div class="flex items-center sm:justify-end">
+                    <button onclick="copyCitation('The Architecture of Quietude — Clara Lindqvist, Kinetic/Still Issue 14')" class="inline-flex items-center space-x-1.5 px-3 py-1.5 rounded border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-colors text-[11px]">
+                        <span>Cite / Share</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Lead Essay Body Columns with Pull Quotes & Marginalia -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+                
+                <!-- Left Marginalia Column -->
+                <aside class="lg:col-span-3 space-y-8 order-2 lg:order-1 border-t lg:border-t-0 lg:border-r border-inkLine dark:border-nightLine pt-6 lg:pt-0 lg:pr-8">
+                    <div>
+                        <h3 class="font-mono text-[10px] uppercase tracking-[0.18em] text-inkMuted dark:text-nightMuted mb-2">Editor’s Note</h3>
+                        <p class="text-xs leading-relaxed text-inkMuted dark:text-nightMuted">
+                            Recorded across three winters in rural Switzerland and the Seto Inland Sea, Lindqvist’s field notes examine how buildings age when allowed to absorb climate rather than repel it.
+                        </p>
+                    </div>
+
+                    <div class="pt-6 border-t border-inkLine dark:border-nightLine">
+                        <h3 class="font-mono text-[10px] uppercase tracking-[0.18em] text-inkMuted dark:text-nightMuted mb-3">Key References</h3>
+                        <ul class="space-y-2.5 font-serif text-sm italic text-inkMuted dark:text-nightMuted">
+                            <li>01. In Praise of Shadows — J. Tanizaki (1933)</li>
+                            <li>02. Thinking Architecture — P. Zumthor (1998)</li>
+                            <li>03. The Eyes of the Skin — J. Pallasmaa (1996)</li>
+                        </ul>
+                    </div>
+                </aside>
+
+                <!-- Primary Reading Column -->
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 text-base sm:text-[17px] leading-[1.8] font-light text-ink/90 dark:text-nightText/90">
+                    <p class="drop-cap">
+                        Step across the threshold of an old quarry structure at dusk and your posture alters before a single thought registers. The air carries the cool mineral weight of damp gneiss; sound does not echo so much as settle gently into porous walls. Nothing asks for your attention, yet your senses sharpen instantaneously. Modern commercial architecture has largely forgotten this threshold—trading resonance for brightness, and permanence for sheer curtain walls that look identical at noon and midnight.
+                    </p>
+
+                    <p>
+                        When everything is illuminated evenly, shadow loses its architectural grammar. Yet shadow is precisely what grants mass its legibility. Without a recessed reveal or a deep timber lintel catching late-afternoon sun, a room flattens into a mere backdrop for screens. True spatial quietude is neither austerity nor emptiness; it is the deliberate calibration of weight, acoustic absorption, and imperfect natural surfaces.
+                    </p>
+
+                    <!-- Editorial Pull Quote -->
+                    <blockquote class="my-10 py-7 px-6 border-y border-inkLine dark:border-nightLine bg-paperAlt/50 dark:bg-nightAlt/50 rounded">
+                        <p class="font-serif text-2xl sm:text-3xl italic leading-snug text-ink dark:text-nightText mb-3">
+                            “Silence in architecture is not the absence of life, but the removal of visual clamor so that light and breath become audible again.”
+                        </p>
+                        <cite class="not-italic font-mono text-[11px] uppercase tracking-[0.15em] text-inkMuted dark:text-nightMuted">
+                            — From Section II: Acoustic Mass
+                        </cite>
+                    </blockquote>
+
+                    <!-- Expandable Full Essay Section -->
+                    <div id="extended-essay" class="hidden space-y-6 pt-2">
+                        <h2 class="font-serif text-2xl sm:text-3xl font-normal pt-4 text-ink dark:text-nightText">
+                            II. The Honesty of Patina
+                        </h2>
+                        <p>
+                            Synthetic materials do not weather; they merely degrade. Once a laminated panel chips or an anodized coating scratches, its illusion of perfection collapses. Unfinished oak, hand-troweled lime plaster, and brushed brass follow an entirely different temporal arc. They record human contact—the darkening of a stairwell handrail where thousands of palms have rested, or the silvering of cedar planks exposed to coastal salt wind.
+                        </p>
+                        <p>
+                            To build for patina requires humility from the designer. It means surrendering total authorship on opening day and inviting time, rain, and occupancy to co-author the room over fifty years. In Kyoto’s traditional machiya townhouses, craftsmen speak of <em>aji</em>—the acquired flavor of an object that has been cared for rather than replaced.
+                        </p>
+                        <p>
+                            As cities densify and digital velocity accelerates, spaces of deliberate slowness cease to be luxuries. A library reading room framed in raw Douglas fir, a courtyard paved in river cobbles that slow one’s stride—these small architectural pauses restore proportion to daily existence.
+                        </p>
+                    </div>
+
+                    <!-- Toggle Read Full Essay Button -->
+                    <div class="pt-4">
+                        <button id="toggle-essay-btn" onclick="toggleLeadEssay()" class="inline-flex items-center space-x-3 px-5 py-2.5 rounded border border-ink dark:border-nightText text-xs uppercase tracking-[0.16em] hover:bg-ink hover:text-paper dark:hover:bg-nightText dark:hover:text-night transition-all">
+                            <span id="toggle-essay-text">Continue Reading Section II</span>
+                            <span id="toggle-essay-icon" class="font-serif text-base leading-none">&darr;</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Secondary Pull-quote / Diagram Column -->
+                <aside class="lg:col-span-3 order-3 lg:border-l border-inkLine dark:border-nightLine lg:pl-8 flex flex-col justify-between space-y-8">
+                    <div class="p-5 rounded border border-inkLine dark:border-nightLine bg-paperAlt/40 dark:bg-nightAlt/40">
+                        <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-terracotta mb-2">Material Study 04</div>
+                        <h4 class="font-serif text-xl mb-2">Slaked Lime &amp; Crushed Tuff</h4>
+                        <p class="text-xs leading-relaxed text-inkMuted dark:text-nightMuted mb-4">
+                            Carbonating slowly over months, traditional lime plaster regulates indoor humidity naturally while diffusing grazing daylight into a soft, velvety gradient.
+                        </p>
+                        <!-- Minimalist Architectural Line SVG -->
+                        <svg viewBox="0 0 200 90" class="w-full h-auto stroke-current text-inkMuted dark:text-nightMuted" fill="none" stroke-width="1">
+                            <rect x="10" y="10" width="180" height="70" rx="2" stroke-dasharray="2 2"/>
+                            <line x1="10" y1="60" x2="190" y2="60" />
+                            <line x1="55" y1="10" x2="125" y2="60" />
+                            <line x1="85" y1="10" x2="155" y2="60" />
+                            <circle cx="42" cy="32" r="8" />
+                        </svg>
+                        <div class="font-mono text-[10px] text-inkMuted dark:text-nightMuted mt-2">
+                            Azimuth 38° — Winter Solstice Incidence
+                        </div>
+                    </div>
+
+                    <div class="hidden lg:block border-t border-inkLine dark:border-nightLine pt-6">
+                        <p class="font-serif italic text-lg leading-relaxed text-inkMuted dark:text-nightMuted">
+                            “We build too much for the camera lens, and far too little for the sole of the foot and the palm of the hand.”
+                        </p>
+                    </div>
+                </aside>
+
+            </div>
+        </article>
+
+        <!-- SECTION 2: CURATED EDITORIAL INDEX & ARCHIVE -->
+        <section id="index" class="py-14 sm:py-20 border-b border-inkLine dark:border-nightLine">
+            
+            <!-- Section Heading & Category Filter Controls -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-inkLine dark:border-nightLine">
+                <div>
+                    <span class="font-mono text-xs uppercase tracking-[0.16em] text-inkMuted dark:text-nightMuted block mb-2">
+                        Curated Index — Vol. XIV
+                    </span>
+                    <h2 class="font-serif text-3xl sm:text-5xl font-normal tracking-tight">
+                        Selected Dispatches &amp; Monographs
+                    </h2>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter articles by discipline">
+                    <button onclick="filterArticles('All')" data-filter="All" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-ink dark:border-nightText bg-ink text-paper dark:bg-nightText dark:text-night transition-all">
+                        All (06)
+                    </button>
+                    <button onclick="filterArticles('Architecture')" data-filter="Architecture" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-all">
+                        Architecture
+                    </button>
+                    <button onclick="filterArticles('Object & Craft')" data-filter="Object & Craft" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-all">
+                        Object &amp; Craft
+                    </button>
+                    <button onclick="filterArticles('Culture')" data-filter="Culture" class="filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-all">
+                        Culture
+                    </button>
+                </div>
+            </div>
+
+            <!-- Hairline Bordered Editorial Grid -->
+            <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-l border-inkLine dark:border-nightLine">
+                <!-- Populated dynamically via JS for seamless filtering & reader view -->
+            </div>
+
+            <!-- Table-Style Quick Reading List / Short Notes -->
+            <div class="mt-16">
+                <div class="flex items-center justify-between pb-3 border-b border-inkLine dark:border-nightLine">
+                    <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-inkMuted dark:text-nightMuted">
+                        Index Marginalia — Click any entry to open in Reader
+                    </h3>
+                    <span class="font-mono text-xs text-inkMuted dark:text-nightMuted hidden sm:inline">No. 02 — 07</span>
+                </div>
+                <div id="index-rows" class="divide-y divide-inkLine dark:divide-nightLine border-b border-inkLine dark:divide-nightLine">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+        </section>
+
+        <!-- SECTION 3: MINIMALIST COLOPHON & NEWSLETTER DISPATCH -->
+        <footer id="colophon" class="py-16 sm:py-24">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-inkLine dark:border-nightLine">
+                
+                <!-- About & Colophon Details -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="font-serif text-2xl tracking-[0.12em] uppercase">
+                        Kinetic <span class="italic text-inkMuted dark:text-nightMuted">/</span> Still
+                    </div>
+                    <p class="text-sm leading-relaxed text-inkMuted dark:text-nightMuted max-w-md">
+                        Edited and typeset between Zurich and Kyoto. Set in Cormorant Garamond, Inter, and JetBrains Mono on digital alabaster paper. Committed to ad-free, unhurried architectural criticism and material documentation.
+                    </p>
+                    <div class="pt-2 font-mono text-[11px] text-inkMuted dark:text-nightMuted space-y-1">
+                        <div>Editor-in-Chief: Henrik Vestergaard</div>
+                        <div>Art Direction: Studio Ma &amp; Form</div>
+                        <div>Inquiries: desk@kineticstill.journal</div>
+                    </div>
+                </div>
+
+                <!-- Navigation / Stockists -->
+                <div class="lg:col-span-3 grid grid-cols-2 gap-6 text-xs">
+                    <div>
+                        <h4 class="font-mono text-[10px] uppercase tracking-[0.18em] text-inkMuted dark:text-nightMuted mb-4">Sections</h4>
+                        <ul class="space-y-2.5">
+                            <li><a href="#top" class="hover:text-terracotta transition-colors">Masthead</a></li>
+                            <li><a href="#lead-essay" class="hover:text-terracotta transition-colors">Lead Essay</a></li>
+                            <li><a href="#index" class="hover:text-terracotta transition-colors">Editorial Index</a></li>
+                            <li><button onclick="openArticleReader(0)" class="hover:text-terracotta transition-colors text-left">Featured Monograph</button></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-mono text-[10px] uppercase tracking-[0.18em] text-inkMuted dark:text-nightMuted mb-4">Print Stockists</h4>
+                        <ul class="space-y-2.5 text-inkMuted dark:text-nightMuted">
+                            <li>Buchhandlung Walther König</li>
+                            <li>Tsutaya Books Daikanyama</li>
+                            <li>Yvon Lambert Paris</li>
+                            <li>McNally Jackson NYC</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Minimalist Quarterly Dispatch Form -->
+                <div class="lg:col-span-4">
+                    <div class="p-6 rounded border border-inkLine dark:border-nightLine bg-paperAlt/50 dark:bg-nightAlt/50">
+                        <span class="font-mono text-[10px] uppercase tracking-[0.18em] text-terracotta block mb-2">
+                            Seasonal Letter
+                        </span>
+                        <h4 class="font-serif text-2xl font-normal mb-2">
+                            Receive the Quarterly Dispatch
+                        </h4>
+                        <p class="text-xs text-inkMuted dark:text-nightMuted leading-relaxed mb-5">
+                            Sent four times a year upon the solstice and equinox. One longform essay, exhibition notes, and print edition announcements. Never shared.
+                        </p>
+
+                        <form id="newsletter-form" onsubmit="handleSubscribe(event)" class="space-y-3" novalidate>
+                            <div>
+                                <label for="email-input" class="sr-only">Email address</label>
+                                <input 
+                                    id="email-input" 
+                                    type="email" 
+                                    required
+                                    placeholder="reader@domain.com" 
+                                    class="w-full px-3.5 py-2.5 rounded bg-paper dark:bg-night border border-inkLine dark:border-nightLine text-sm focus:outline-none focus:border-ink dark:focus:border-nightText transition-colors"
+                                >
+                            </div>
+                            <button type="submit" class="w-full py-2.5 px-4 rounded bg-ink text-paper dark:bg-nightText dark:text-night font-mono text-xs uppercase tracking-[0.16em] hover:opacity-90 transition-opacity">
+                                Subscribe to Dispatch
+                            </button>
+                            <p id="newsletter-feedback" class="hidden font-mono text-[11px] pt-1"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Legal & Back-to-top -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px] text-inkMuted dark:text-nightMuted">
+                <div>&copy; 2026 KINETIC / STILL PRESS. ALL RIGHTS RESERVED.</div>
+                <a href="#top" class="hover:text-ink dark:hover:text-nightText transition-colors uppercase tracking-widest">
+                    Return to Top &uarr;
+                </a>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- SLIDE-OVER ARTICLE READER MODAL -->
+    <div id="reader-modal" class="fixed inset-0 z-50 hidden" role="dialog" aria-modal="true" aria-labelledby="reader-title">
+        <!-- Backdrop -->
+        <div id="reader-backdrop" onclick="closeArticleReader()" class="fixed inset-0 bg-ink/50 dark:bg-black/70 backdrop-blur-xs opacity-0 transition-opacity duration-300"></div>
+
+        <!-- Reader Drawer Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-full flex pl-0 sm:pl-12">
+            <div id="reader-panel" class="w-screen max-w-3xl bg-paper dark:bg-night text-ink dark:text-nightText border-l border-inkLine dark:border-nightLine shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+                
+                <!-- Modal Top Bar -->
+                <div class="flex items-center justify-between px-6 sm:px-10 h-16 border-b border-inkLine dark:border-nightLine shrink-0">
+                    <div class="flex items-center space-x-3 font-mono text-xs uppercase tracking-widest text-inkMuted dark:text-nightMuted">
+                        <span id="reader-number">No. 02</span>
+                        <span>&middot;</span>
+                        <span id="reader-category">Architecture</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <button id="reader-cite-btn" class="px-3 py-1 rounded border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText font-mono text-[11px] transition-colors">
+                            Copy Link / Cite
+                        </button>
+                        <button onclick="closeArticleReader()" aria-label="Close reader" class="p-2 rounded border border-inkLine dark:border-nightLine hover:bg-ink hover:text-paper dark:hover:bg-nightText dark:hover:text-night transition-colors font-mono text-xs">
+                            ESC / &times;
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Scrollable Article Body -->
+                <div id="reader-scroll-body" class="overflow-y-auto px-6 sm:px-14 py-10 sm:py-14 space-y-8 flex-1">
+                    
+                    <!-- Article Title & Byline -->
+                    <header class="space-y-4 pb-8 border-b border-inkLine dark:border-nightLine">
+                        <h2 id="reader-title" class="font-serif text-3xl sm:text-5xl font-normal leading-[1.1]"></h2>
+                        <p id="reader-subtitle" class="text-base sm:text-lg text-inkMuted dark:text-nightMuted font-light leading-relaxed"></p>
+                        <div class="pt-3 flex flex-wrap items-center gap-x-6 gap-y-2 font-mono text-xs text-inkMuted dark:text-nightMuted">
+                            <span id="reader-author"></span>
+                            <span id="reader-date"></span>
+                            <span id="reader-readtime"></span>
+                        </div>
+                    </header>
+
+                    <!-- Article Lead Image -->
+                    <figure class="rounded overflow-hidden border border-inkLine dark:border-nightLine bg-paperAlt dark:bg-nightAlt">
+                        <div class="aspect-[16/10] overflow-hidden">
+                            <img id="reader-image" src="" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <figcaption id="reader-caption" class="px-4 py-2.5 font-mono text-[11px] text-inkMuted dark:text-nightMuted border-t border-inkLine dark:border-nightLine"></figcaption>
+                    </figure>
+
+                    <!-- Article Rich Text Paragraphs -->
+                    <div id="reader-content" class="space-y-6 text-base sm:text-[17px] leading-[1.85] font-light text-ink/90 dark:text-nightText/90">
+                        <!-- Injected dynamically -->
+                    </div>
+
+                    <!-- Reader Footer Navigation -->
+                    <div class="pt-10 mt-12 border-t border-inkLine dark:border-nightLine flex items-center justify-between">
+                        <button id="prev-article-btn" class="font-mono text-xs uppercase tracking-wider hover:text-terracotta transition-colors">
+                            &larr; Previous Dispatch
+                        </button>
+                        <button id="next-article-btn" class="font-mono text-xs uppercase tracking-wider hover:text-terracotta transition-colors">
+                            Next Dispatch &rarr;
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUBTLE TOAST NOTIFICATION (Replaces any browser alert) -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+        <div class="px-4 py-2.5 rounded bg-ink text-paper dark:bg-nightText dark:text-night shadow-lg border border-inkLine/20 font-mono text-xs tracking-wide">
+            <span id="toast-message">Citation copied to clipboard</span>
+        </div>
+    </div>
+
+    <!-- EDITORIAL APPLICATION LOGIC -->
+    <script>
+        // Curated Database of Journal Articles
+        const articlesData = [
+            {
+                id: 0,
+                number: "No. 02",
+                category: "Architecture",
+                title: "Monoliths of Raw Earth: Rammed Clay in the High Desert",
+                subtitle: "How contemporary builders in Oaxaca and Atacama are reviving compacted subsoil walls for thermal equilibrium.",
+                author: "By Mateo Santoro",
+                date: "Winter 2026",
+                readTime: "7 Min Read",
+                image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80",
+                caption: "Compacted earth pavilion courtyard at late afternoon, Oaxaca Valley.",
+                pullQuote: "Earth architecture belongs to the ground before it belongs to the architect; eventually, without toxicity, it returns there.",
+                paragraphs: [
+                    "Excavated directly from beneath a building’s footprint, rammed earth carries the exact chromatic signature of its landscape. Iron oxides lend deep ochre striations; crushed limestone introduces pale chalk bands that trace each day of manual tamping inside timber formwork.",
+                    "Beyond visual rootedness, compacted earth performs a quiet thermodynamic miracle. Sixty-centimeter walls absorb fierce midday desert radiation and release that stored warmth inward twelve hours later when night temperatures plummet toward freezing.",
+                    "In a studio south of Oaxaca City, builders eschew Portland cement stabilizers altogether, mixing local clay with prickly-pear mucilage and slaked lime so every wall remains fully breathable and biodegradable centuries hence."
+                ]
+            },
+            {
+                id: 1,
+                number: "No. 03",
+                category: "Object & Craft",
+                title: "Unvarnished Vessels: Hinoki Wood & the Tactility of Daily Use",
+                subtitle: "Inside a fourth-generation cooperage in Kiso Valley shaping bentwood vessels without a single metal fastener.",
+                author: "By Yumi Hasegawa",
+                date: "Winter 2026",
+                readTime: "6 Min Read",
+                image: "https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=1000&q=80",
+                caption: "Hand-planed vessels resting on raw linen in Nagano Prefecture.",
+                pullQuote: "A lacquered bowl asks to be admired from a distance; bare cypress asks to be rinsed, dried, and held daily.",
+                paragraphs: [
+                    "Run a shaving plane across quarter-sawn Japanese hinoki cypress and the workshop fills immediately with a crisp, resinous scent reminiscent of damp forest moss and citrus peel. The surface left behind by a keen carbon-steel blade requires no sandpaper—its cellular pores are sheared cleanly open rather than crushed, giving the timber a natural water-repellent sheen.",
+                    "Master craftsperson Shinji Mori works solely with trees felled over two centuries ago that were salvaged from riverbeds. Each vessel is joined with cherry-bark stitching harvested in autumn.",
+                    "Rather than sealing the grain behind synthetic polyurethane, Mori instructs owners to wet the wood before serving food so moisture prevents staining—a small ritual of care between user and object."
+                ]
+            },
+            {
+                id: 2,
+                number: "No. 04",
+                category: "Culture",
+                title: "Margins of Silence: Notes on Analog Reading Rooms",
+                subtitle: "Why civic libraries remain our final non-transactional sanctuaries for sustained contemplation.",
+                author: "By Eleanor Vance",
+                date: "Winter 2026",
+                readTime: "8 Min Read",
+                image: "https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1000&q=80",
+                caption: "North-facing reading tables illuminated by clerestory windows, Stockholm.",
+                pullQuote: "To sit beside strangers in shared concentration is one of modern urban life’s rarest forms of solidarity.",
+                paragraphs: [
+                    "Nearly every square meter of the contemporary metropolis demands either consumption or transit. Café tables carry unspoken time limits; plazas bristle with commercial signage. Only the municipal reading room still welcomes a citizen for six uninterrupted hours without asking for a receipt or login credential.",
+                    "Architecturally, great reading rooms share an unmistakable choreography: low task lamps pooling warm light at table height while lofty ceilings allow thoughts—and ambient rustling of turned pages—to dissipate upward.",
+                    "When Gunnar Asplund designed the Stockholm Public Library rotunda in 1928, he wrapped three tiers of open bookshelves like a protective cylinder around readers, turning collective knowledge into physical shelter."
+                ]
+            },
+            {
+                id: 3,
+                number: "No. 05",
+                category: "Architecture",
+                title: "Nordic Daylight & the Geometry of Deep Window Reveals",
+                subtitle: "Carving thick masonry apertures at 60 degrees north latitude to transform scarce winter sun into interior warmth.",
+                author: "By Søren Lindholm",
+                date: "Winter 2026",
+                readTime: "5 Min Read",
+                image: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=1000&q=80",
+                caption: "Splayed masonry window reveal softening low-angle winter sun, Copenhagen.",
+                pullQuote: "At northern latitudes, a window is never merely a hole in an elevation; it is an optical instrument tuned to grazing light.",
+                paragraphs: [
+                    "In December along the Øresund strait, the sun rises barely nine degrees above the horizon before beginning its descent. Punch a thin flush window into a dark room under those conditions and the contrast creates painful glare rather than illumination.",
+                    "Eighteenth-century Nordic builders solved this with deeply splayed interior plaster reveals angled at forty-five degrees. Instead of jumping abruptly from bright sky to dark wall, daylight washes across a wide matte bevel, softening contrast across the room.",
+                    "Contemporary minimalist housing studios in Aarhus and Helsinki are rediscovering these deep thresholds—turning windowsills into habitable alcoves wide enough for a wool cushion and a morning cup of coffee."
+                ]
+            },
+            {
+                id: 4,
+                number: "No. 06",
+                category: "Object & Craft",
+                title: "The Weight of Lead Type: Letterpress in a Post-Screen Era",
+                subtitle: "Small private presses returning bite, texture, and physical permanence to poetry chapbooks and architectural monographs.",
+                author: "By Arthur Pendelton",
+                date: "Winter 2026",
+                readTime: "9 Min Read",
+                image: "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?auto=format&fit=crop&w=1000&q=80",
+                caption: "Rag-cotton sheets drying after cylinder impression in Basel.",
+                pullQuote: "Ink pressed three-dimensionally into damp cotton rag engages the fingertips before the intellect parses a single syllable.",
+                paragraphs: [
+                    "Digital typography exists on a frictionless plane of zero thickness; a thousand pages weigh exactly the same as one inside a tablet. On a Vandercook proof press, every character possesses literal mass cast in lead, antimony, and tin.",
+                    "Setting a single page of sixteen-point Garamond by hand enforces an editorial discipline lost to copy-and-paste workflows. Redundant adjectives feel noticeably heavy when lifted letter by letter from a California job case.",
+                    "Across Basel, Antwerp, and Portland, micro-publishers are pairing century-old iron presses with mould-made cotton rag papers, producing limited runs meant to survive three hundred years without a battery or software update."
+                ]
+            },
+            {
+                id: 5,
+                number: "No. 07",
+                category: "Culture",
+                title: "Acoustic Ecology: Listening to Unamplified Spaces",
+                subtitle: "Field recordings from cisterns, cloisters, and timber chapels where reverberation shapes human speech.",
+                author: "By Miriam Al-Mansoor",
+                date: "Winter 2026",
+                readTime: "7 Min Read",
+                image: "https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=80",
+                caption: "Vaulted stone colonnade acoustic survey, Southern France.",
+                pullQuote: "We photograph buildings obsessively, yet we inhabit them primarily through our ears and skin.",
+                paragraphs: [
+                    "Close your eyes inside a twelfth-century Cistercian abbey and clap once. A seven-second tail of harmonic decay unfurls along barrel-vaulted limestone, tuned centuries ago so monophonic chant would overlap into natural chords.",
+                    "By contrast, most contemporary restaurants and offices combine hard drywall, concrete floors, and plate glass—creating harsh flutter echoes that force patrons to shout across sixty centimeters.",
+                    "Acoustic ecologists now collaborate early with spatial designers, introducing micro-perforated ash slats, raw wool tapestries, and irregular earthen plasters that restore conversational intimacy to public interiors."
+                ]
+            }
+        ];
+
+        let currentFilter = 'All';
+        let activeArticleIndex = 0;
+
+        // Render Editorial Grid Cards & Table Index Rows
+        function renderEditorialIndex(category = 'All') {
+            currentFilter = category;
+            const gridEl = document.getElementById('articles-grid');
+            const rowsEl = document.getElementById('index-rows');
+
+            const filtered = category === 'All'
+                ? articlesData
+                : articlesData.filter(item => item.category === category);
+
+            // Render Cards with Hairline Right & Bottom Borders
+            gridEl.innerHTML = filtered.map(article => `
+                <article 
+                    onclick="openArticleReader(${article.id})"
+                    tabindex="0"
+                    onkeydown="if(event.key==='Enter') openArticleReader(${article.id})"
+                    class="group cursor-pointer p-6 sm:p-8 border-r border-b border-inkLine dark:border-nightLine flex flex-col justify-between hover:bg-paperAlt/60 dark:hover:bg-nightAlt/60 transition-colors focus:outline-none focus:bg-paperAlt dark:focus:bg-nightAlt"
+                >
+                    <div>
+                        <div class="flex items-center justify-between font-mono text-[11px] uppercase tracking-[0.15em] text-inkMuted dark:text-nightMuted mb-5">
+                            <span>${article.number} &mdash; ${article.category}</span>
+                            <span>${article.readTime}</span>
+                        </div>
+
+                        <div class="aspect-[16/11] rounded overflow-hidden mb-6 bg-paperAlt dark:bg-nightAlt border border-inkLine dark:border-nightLine">
+                            <img 
+                                src="${article.image}" 
+                                onerror="this.onerror=null;this.src='https://placehold.co/800x550/EFECE5/161615?text=Editorial+Plate';"
+                                alt="${article.title}" 
+                                class="w-full h-full object-cover editorial-img"
+                                loading="lazy"
+                            >
+                        </div>
+
+                        <h3 class="font-serif text-2xl sm:text-[1.7rem] leading-[1.2] font-normal mb-3 group-hover:text-terracotta transition-colors">
+                            ${article.title}
+                        </h3>
+
+                        <p class="text-sm text-inkMuted dark:text-nightMuted leading-relaxed font-light mb-6">
+                            ${article.subtitle}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-inkLine/70 dark:border-nightLine/70 flex items-center justify-between font-mono text-[11px]">
+                        <span class="text-inkMuted dark:text-nightMuted">${article.author}</span>
+                        <span class="uppercase tracking-widest group-hover:translate-x-1 transition-transform">Read &rarr;</span>
+                    </div>
+                </article>
+            `).join('');
+
+            // Render Minimalist Table-of-Contents Index Rows
+            rowsEl.innerHTML = filtered.map(article => `
+                <div 
+                    onclick="openArticleReader(${article.id})"
+                    class="group cursor-pointer py-4 px-2 grid grid-cols-12 items-baseline gap-4 hover:bg-paperAlt/60 dark:hover:bg-nightAlt/60 transition-colors rounded"
+                >
+                    <div class="col-span-2 sm:col-span-1 font-mono text-xs text-inkMuted dark:text-nightMuted">
+                        ${article.number}
+                    </div>
+                    <div class="col-span-10 sm:col-span-6 font-serif text-xl group-hover:text-terracotta transition-colors">
+                        ${article.title}
+                    </div>
+                    <div class="hidden sm:block sm:col-span-3 font-mono text-xs text-inkMuted dark:text-nightMuted">
+                        ${article.category}
+                    </div>
+                    <div class="hidden sm:block sm:col-span-2 text-right font-mono text-xs text-inkMuted dark:text-nightMuted">
+                        ${article.readTime}
+                    </div>
+                </div>
+            `).join('');
+
+            // Update Filter Pill Active Styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                const isSelected = btn.getAttribute('data-filter') === category;
+                if (isSelected) {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-ink dark:border-nightText bg-ink text-paper dark:bg-nightText dark:text-night transition-all";
+                } else {
+                    btn.className = "filter-btn px-3.5 py-1.5 rounded text-xs font-mono uppercase tracking-wider border border-inkLine dark:border-nightLine hover:border-ink dark:hover:border-nightText transition-all";
+                }
+            });
+        }
+
+        function filterArticles(category) {
+            renderEditorialIndex(category);
+        }
+
+        // Expand / Collapse Lead Essay Section II
+        function toggleLeadEssay() {
+            const extended = document.getElementById('extended-essay');
+            const btnText = document.getElementById('toggle-essay-text');
+            const btnIcon = document.getElementById('toggle-essay-icon');
+
+            if (extended.classList.contains('hidden')) {
+                extended.classList.remove('hidden');
+                btnText.textContent = 'Collapse Section II';
+                btnIcon.innerHTML = '&uarr;';
+            } else {
+                extended.classList.add('hidden');
+                btnText.textContent = 'Continue Reading Section II';
+                btnIcon.innerHTML = '&darr;';
+            }
+        }
+
+        // Open Slide-Over Editorial Reader
+        function openArticleReader(id) {
+            const article = articlesData.find(a => a.id === id);
+            if (!article) return;
+            activeArticleIndex = id;
+
+            document.getElementById('reader-number').textContent = article.number;
+            document.getElementById('reader-category').textContent = article.category;
+            document.getElementById('reader-title').textContent = article.title;
+            document.getElementById('reader-subtitle').textContent = article.subtitle;
+            document.getElementById('reader-author').textContent = article.author;
+            document.getElementById('reader-date').textContent = article.date;
+            document.getElementById('reader-readtime').textContent = article.readTime;
+
+            const imgEl = document.getElementById('reader-image');
+            imgEl.src = article.image;
+            imgEl.alt = article.title;
+            imgEl.onerror = function() {
+                this.onerror = null;
+                this.src = 'https://placehold.co/1000x625/EFECE5/161615?text=Editorial+Plate';
+            };
+            document.getElementById('reader-caption').textContent = article.caption;
+
+            // Assemble paragraphs + pull quote
+            const contentHTML = `
+                <p class="drop-cap">${article.paragraphs[0]}</p>
+                <blockquote class="my-8 py-6 px-6 border-y border-inkLine dark:border-nightLine bg-paperAlt/50 dark:bg-nightAlt/50 rounded">
+                    <p class="font-serif text-2xl sm:text-3xl italic leading-snug text-ink dark:text-nightText">
+                        “${article.pullQuote}”
+                    </p>
+                </blockquote>
+                ${article.paragraphs.slice(1).map(p => `<p>${p}</p>`).join('')}
+            `;
+            document.getElementById('reader-content').innerHTML = contentHTML;
+
+            // Citation button inside reader
+            document.getElementById('reader-cite-btn').onclick = () => {
+                copyCitation(`${article.title} (${article.author}) — Kinetic/Still Issue 14`);
+            };
+
+            // Next / Prev handlers
+            const prevIdx = (id - 1 + articlesData.length) % articlesData.length;
+            const nextIdx = (id + 1) % articlesData.length;
+            document.getElementById('prev-article-btn').onclick = () => openArticleReader(prevIdx);
+            document.getElementById('next-article-btn').onclick = () => openArticleReader(nextIdx);
+
+            // Reset scroll position
+            document.getElementById('reader-scroll-body').scrollTop = 0;
+
+            // Show Modal with Smooth Transition
+            const modal = document.getElementById('reader-modal');
+            const backdrop = document.getElementById('reader-backdrop');
+            const panel = document.getElementById('reader-panel');
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+
+            requestAnimationFrame(() => {
+                backdrop.classList.remove('opacity-0');
+                backdrop.classList.add('opacity-100');
+                panel.classList.remove('translate-x-full');
+                panel.classList.add('translate-x-0');
+            });
+        }
+
+        function closeArticleReader() {
+            const modal = document.getElementById('reader-modal');
+            const backdrop = document.getElementById('reader-backdrop');
+            const panel = document.getElementById('reader-panel');
+
+            backdrop.classList.remove('opacity-100');
+            backdrop.classList.add('opacity-0');
+            panel.classList.remove('translate-x-0');
+            panel.classList.add('translate-x-full');
+
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 300);
+        }
+
+        // Safe Clipboard Copy with Toast Message (No alert())
+        function copyCitation(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.opacity = '0';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            try {
+                document.execCommand('copy');
+                showToast(`Copied citation: "${text.slice(0, 42)}..."`);
+            } catch (err) {
+                showToast('Citation ready to copy');
+            }
+            document.body.removeChild(tempInput);
+        }
+
+        let toastTimer = null;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-message');
+            msgEl.textContent = message;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2800);
+        }
+
+        // Newsletter Form Handler
+        function handleSubscribe(event) {
+            event.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            const feedback = document.getElementById('newsletter-feedback');
+            const value = emailInput.value.trim();
+
+            feedback.classList.remove('hidden', 'text-terracotta', 'text-inkMuted', 'dark:text-nightMuted');
+
+            if (!value || !value.includes('@') || !value.includes('.')) {
+                feedback.textContent = 'Please enter a valid email address.';
+                feedback.classList.add('text-terracotta');
+                return;
+            }
+
+            feedback.textContent = `Recorded. Issue 15 dispatch will arrive at ${value}.`;
+            feedback.classList.add('text-inkMuted', 'dark:text-nightMuted');
+            emailInput.value = '';
+            showToast('Subscribed to the Quarterly Dispatch');
+        }
+
+        // Paper / Ink Dark Reading Toggle
+        function setReadingTheme(isDark) {
+            const htmlEl = document.documentElement;
+            const labelDesktop = document.getElementById('theme-label');
+            const labelMobile = document.getElementById('theme-label-mobile');
+
+            if (isDark) {
+                htmlEl.classList.add('dark');
+                if (labelDesktop) labelDesktop.textContent = 'PAPER';
+                if (labelMobile) labelMobile.textContent = 'PAPER MODE';
+            } else {
+                htmlEl.classList.remove('dark');
+                if (labelDesktop) labelDesktop.textContent = 'INK';
+                if (labelMobile) labelMobile.textContent = 'INK MODE';
+            }
+            try {
+                localStorage.setItem('kinetic-still-theme', isDark ? 'dark' : 'light');
+            } catch (e) {}
+        }
+
+        function initTheme() {
+            let saved = null;
+            try {
+                saved = localStorage.getItem('kinetic-still-theme');
+            } catch (e) {}
+
+            if (saved === 'dark') {
+                setReadingTheme(true);
+            } else {
+                // Default to warm alabaster paper palette per editorial brief
+                setReadingTheme(false);
+            }
+
+            document.getElementById('theme-toggle').addEventListener('click', () => {
+                const isNowDark = !document.documentElement.classList.contains('dark');
+                setReadingTheme(isNowDark);
+            });
+
+            document.getElementById('theme-toggle-mobile').addEventListener('click', () => {
+                const isNowDark = !document.documentElement.classList.contains('dark');
+                setReadingTheme(isNowDark);
+            });
+        }
+
+        // Top Reading Progress Indicator
+        function updateReadingProgress() {
+            const scrollTop = window.scrollY || document.documentElement.scrollTop;
+            const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const progress = docHeight > 0 ? Math.min(scrollTop / docHeight, 1) : 0;
+            const bar = document.getElementById('progress-bar');
+            if (bar) {
+                bar.style.transform = `scaleX(${progress})`;
+            }
+        }
+
+        // Escape Key Closes Reader Modal
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('reader-modal');
+                if (!modal.classList.contains('hidden')) {
+                    closeArticleReader();
+                }
+            }
+        });
+
+        window.addEventListener('scroll', updateReadingProgress, { passive: true });
+
+        // Initialize Page
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            renderEditorialIndex('All');
+            updateReadingProgress();
+        });
+    </script>
+</body>
+</html>
