@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <script src="//consent.trustarc.com/autoblockasset/core.min.js?domain=a8mvfx"></script>
+<script src="//consent.trustarc.com/autoblockoptout?domain=a8mvfx"></script>
+<script async="async" type="text/javascript" crossorigin="" src='//consent.trustarc.com/notice?domain=a8mvfx&c=teconsent&js=nj&noticeType=bb&text=true&pcookie'></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>gt — Simple. Intentional. Modern.</title>
+    <link rel="icon" type="image/png" href="apple-touch-icon.png">
+    
+    <!-- Google Fonts: Plus Jakarta Sans (Geometric Sans matching the lowercase 'gt' aesthetic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            light: '#668055',   /* Muted sage olive green (gradient top-left) */
+                            sage: '#5B764B',    /* Secondary sage green */
+                            dark: '#3A5231',    /* Deep forest green (gradient bottom-right) */
+                            surface: '#F6F8F5', /* Soft light background */
+                            border: '#E2E8DF',  /* Subtle border/tint */
+                            heading: '#1E2A1B', /* Dark charcoal green */
+                            body: '#4A5A46',    /* Muted slate green */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Signature diagonal logo gradient */
+        .bg-gt-gradient {
+            background: linear-gradient(135deg, #668055 0%, #3A5231 100%);
+        }
+        /* Subtle logo fallback styling if apple-touch-icon.png isn't in the same preview folder */
+        .logo-fallback {
+            background: linear-gradient(135deg, #668055 0%, #3A5231 100%);
+        }
+        /* Minimalist footer-bottom styling matching the sage/forest green palette */
+        .footer-bottom {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+        .footer-bottom .copy {
+            font-size: 0.875rem;
+            color: #4A5A46;
+            font-weight: 500;
+        }
+        .footer-bottom .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .footer-bottom .footer-links li {
+            display: inline-flex;
+            align-items: center;
+        }
+        .footer-bottom .footer-links a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #4A5A46;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+        .footer-bottom .footer-links a:hover {
+            color: #1E2A1B;
+        }
+    </style>
+</head>
+<body class="bg-brand-surface text-brand-body font-sans antialiased selection:bg-brand-sage selection:text-white">
+
+    <!-- 1. Minimal Sticky Navbar -->
+    <header class="sticky top-0 z-50 bg-white/85 backdrop-blur-md border-b border-brand-border">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8 h-18 py-3.5 flex items-center justify-between">
+            <!-- Brand / Logo -->
+            <a href="#top" class="flex items-center group focus:outline-none">
+                <div class="w-9 h-9 rounded-lg overflow-hidden shadow-sm ring-1 ring-black/5 shrink-0 logo-fallback flex items-center justify-center">
+                    <img 
+                        src="apple-touch-icon.png" 
+                        alt="gt logo" 
+                        class="w-full h-full object-cover"
+                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+                    >
+                    <span class="hidden text-white font-extrabold text-lg tracking-tight leading-none pb-0.5">gt</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-brand-body">
+                <a href="#about" class="hover:text-brand-heading transition-colors">About</a>
+                <a href="#services" class="hover:text-brand-heading transition-colors">Services</a>
+                <a href="#work" class="hover:text-brand-heading transition-colors">Work</a>
+                <a href="#contact" class="hover:text-brand-heading transition-colors">Contact</a>
+            </nav>
+
+            <!-- CTA Button & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-brand-dark hover:bg-brand-sage transition-colors shadow-sm">
+                    Get in Touch
+                </a>
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-brand-heading hover:bg-brand-surface transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-brand-border bg-white px-5 py-4 space-y-3">
+            <a href="#about" class="block py-2 text-sm font-medium text-brand-body hover:text-brand-heading">About</a>
+            <a href="#services" class="block py-2 text-sm font-medium text-brand-body hover:text-brand-heading">Services</a>
+            <a href="#work" class="block py-2 text-sm font-medium text-brand-body hover:text-brand-heading">Work</a>
+            <a href="#contact" class="block py-2 text-sm font-medium text-brand-body hover:text-brand-heading">Contact</a>
+            <a href="#contact" class="mt-2 block text-center w-full py-2.5 rounded-full text-sm font-semibold text-white bg-brand-dark hover:bg-brand-sage transition-colors">
+                Get in Touch
+            </a>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- 2. Hero Section -->
+        <section class="max-w-6xl mx-auto px-5 sm:px-8 pt-8 pb-16 sm:pt-12 sm:pb-24">
+            <div class="bg-gt-gradient rounded-3xl px-7 py-16 sm:px-14 sm:py-24 lg:px-20 lg:py-28 text-white shadow-xl shadow-brand-dark/10 relative overflow-hidden">
+                <!-- Subtle geometric background accent -->
+                <div class="absolute -right-20 -bottom-24 w-96 h-96 rounded-full bg-white/5 pointer-events-none"></div>
+                <div class="absolute right-12 top-10 w-32 h-32 rounded-2xl bg-white/5 rotate-12 pointer-events-none"></div>
+
+                <div class="relative z-10 max-w-2xl">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm text-xs font-semibold tracking-wide mb-7">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+                        <span>thoughtful digital craft</span>
+                    </div>
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] mb-6">
+                        simple ideas,<br>built with clarity.
+                    </h1>
+                    <p class="text-base sm:text-lg text-white/85 leading-relaxed max-w-xl mb-10 font-normal">
+                        We design and build clean, focused digital experiences that feel calm, purposeful, and effortless on every screen.
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#contact" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-brand-dark font-bold text-sm hover:bg-brand-surface transition-colors shadow-sm">
+                            Get in Touch
+                        </a>
+                        <a href="#services" class="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/10 text-white border border-white/30 font-semibold text-sm hover:bg-white/20 transition-colors">
+                            Explore More
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. About Section -->
+        <section id="about" class="bg-white border-y border-brand-border py-20 sm:py-24">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                    <!-- Left Copy -->
+                    <div class="lg:col-span-6">
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-sage mb-3">about gt</p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-heading leading-tight mb-5">
+                            Less noise. More intention.
+                        </h2>
+                        <p class="text-brand-body leading-relaxed mb-5">
+                            Inspired by the quiet precision of our lowercase <strong class="font-bold text-brand-heading">gt</strong> mark, we strip away unnecessary complexity so your message, product, or story takes center stage.
+                        </p>
+                        <p class="text-brand-body leading-relaxed">
+                            From cohesive visual identities to fast, responsive websites, everything we deliver is grounded in timeless typography, balanced spacing, and natural harmony.
+                        </p>
+                    </div>
+
+                    <!-- Right Key Highlights / Stats -->
+                    <div class="lg:col-span-6 grid grid-cols-2 gap-4 sm:gap-5">
+                        <div class="p-6 sm:p-7 rounded-2xl bg-brand-surface border border-brand-border">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight mb-1.5">100%</div>
+                            <p class="text-sm font-medium text-brand-body">Responsive across desktop & mobile</p>
+                        </div>
+                        <div class="p-6 sm:p-7 rounded-2xl bg-brand-surface border border-brand-border">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight mb-1.5">0.4s</div>
+                            <p class="text-sm font-medium text-brand-body">Lightweight, fast-loading architecture</p>
+                        </div>
+                        <div class="p-6 sm:p-7 rounded-2xl bg-brand-surface border border-brand-border">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight mb-1.5">24+</div>
+                            <p class="text-sm font-medium text-brand-body">Clean digital projects delivered</p>
+                        </div>
+                        <div class="p-6 sm:p-7 rounded-2xl bg-brand-surface border border-brand-border">
+                            <div class="text-3xl sm:text-4xl font-extrabold text-brand-dark tracking-tight mb-1.5">5.0</div>
+                            <p class="text-sm font-medium text-brand-body">Client focus & attention to detail</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Services / Focus Areas -->
+        <section id="services" class="py-20 sm:py-24 max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="max-w-xl mb-12 sm:mb-14">
+                <p class="text-xs font-bold uppercase tracking-widest text-brand-sage mb-3">focus areas</p>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-heading leading-tight mb-4">
+                    Everything you need, nothing you don’t.
+                </h2>
+                <p class="text-brand-body leading-relaxed">
+                    Simple, reliable services designed to give your brand a calm and confident digital presence.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-2xl p-8 border border-brand-border hover:border-brand-sage/50 hover:shadow-lg hover:shadow-brand-dark/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-surface flex items-center justify-center text-brand-sage mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-heading mb-3">Brand Identity</h3>
+                    <p class="text-sm text-brand-body leading-relaxed">
+                        Cohesive color palettes, crisp geometric typography, and minimal logo systems that stay recognizable at any size.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-2xl p-8 border border-brand-border hover:border-brand-sage/50 hover:shadow-lg hover:shadow-brand-dark/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-surface flex items-center justify-center text-brand-sage mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l3 2.25-3 2.25m4.5 0h3m-9 8.25h13.5A2.25 2.25 0 0021 18V6a2.25 2.25 0 00-2.25-2.25H5.25A2.25 2.25 0 003 6v12a2.25 2.25 0 002.25 2.25z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-heading mb-3">Web Design & Build</h3>
+                    <p class="text-sm text-brand-body leading-relaxed">
+                        Clean, accessible one-page websites and responsive interfaces crafted for speed, clarity, and effortless navigation.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-2xl p-8 border border-brand-border hover:border-brand-sage/50 hover:shadow-lg hover:shadow-brand-dark/5 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-brand-surface flex items-center justify-center text-brand-sage mb-6">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-brand-heading mb-3">Digital Strategy</h3>
+                    <p class="text-sm text-brand-body leading-relaxed">
+                        Focused messaging and clear user journeys that turn visitors into lasting connections without overwhelming them.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Minimal Selected Work Section (matches navbar link) -->
+        <section id="work" class="bg-white border-t border-brand-border py-20 sm:py-24">
+            <div class="max-w-6xl mx-auto px-5 sm:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-widest text-brand-sage mb-3">selected work</p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-brand-heading leading-tight">
+                            Simple solutions in action.
+                        </h2>
+                    </div>
+                    <a href="#contact" class="text-sm font-semibold text-brand-dark hover:text-brand-sage transition-colors inline-flex items-center gap-1.5">
+                        Start a project
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                        </svg>
+                    </a>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="group rounded-2xl border border-brand-border overflow-hidden bg-brand-surface">
+                        <div class="h-52 bg-gt-gradient p-8 flex flex-col justify-between text-white">
+                            <span class="text-xs font-semibold uppercase tracking-widest opacity-80">Identity & Web</span>
+                            <div class="text-3xl font-extrabold tracking-tight">nordic leaf</div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-brand-heading">Minimalist E-Commerce Concept</h3>
+                                <p class="text-sm text-brand-body mt-0.5">Clean typography and calm botanical palette.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="group rounded-2xl border border-brand-border overflow-hidden bg-brand-surface">
+                        <div class="h-52 bg-brand-dark p-8 flex flex-col justify-between text-white">
+                            <span class="text-xs font-semibold uppercase tracking-widest opacity-80">Product Design</span>
+                            <div class="text-3xl font-extrabold tracking-tight">quiet studio</div>
+                        </div>
+                        <div class="p-6 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-brand-heading">Portfolio & Booking Platform</h3>
+                                <p class="text-sm text-brand-body mt-0.5">Effortless one-page flow built for speed.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Contact / CTA Section -->
+        <section id="contact" class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+            <div class="bg-gt-gradient rounded-3xl p-8 sm:p-12 lg:p-16 text-white shadow-xl shadow-brand-dark/10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                    <!-- Left Heading -->
+                    <div class="lg:col-span-5">
+                        <p class="text-xs font-bold uppercase tracking-widest text-white/75 mb-3">contact</p>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mb-4">
+                            Let’s build something simple together.
+                        </h2>
+                        <p class="text-white/85 leading-relaxed mb-8">
+                            Have a question, idea, or project in mind? Send a quick note and we’ll get back to you shortly.
+                        </p>
+                        <div class="space-y-3 text-sm text-white/90">
+                            <div class="flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-white/15 flex items-center justify-center">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                                    </svg>
+                                </span>
+                                <span>hello@gt.studio</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Form -->
+                    <div class="lg:col-span-7">
+                        <form id="contact-form" class="bg-white rounded-2xl p-6 sm:p-8 text-brand-heading shadow-lg space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="name" class="block text-xs font-bold uppercase tracking-wider text-brand-body mb-2">Name</label>
+                                    <input 
+                                        type="text" 
+                                        id="name" 
+                                        name="name" 
+                                        required 
+                                        placeholder="Your name"
+                                        class="w-full px-4 py-3 rounded-xl bg-brand-surface border border-brand-border text-sm text-brand-heading placeholder:text-brand-body/50 focus:outline-none focus:ring-2 focus:ring-brand-sage focus:border-transparent transition"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-xs font-bold uppercase tracking-wider text-brand-body mb-2">Email</label>
+                                    <input 
+                                        type="email" 
+                                        id="email" 
+                                        name="email" 
+                                        required 
+                                        placeholder="you@example.com"
+                                        class="w-full px-4 py-3 rounded-xl bg-brand-surface border border-brand-border text-sm text-brand-heading placeholder:text-brand-body/50 focus:outline-none focus:ring-2 focus:ring-brand-sage focus:border-transparent transition"
+                                    >
+                                </div>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-xs font-bold uppercase tracking-wider text-brand-body mb-2">Message</label>
+                                <textarea 
+                                    id="message" 
+                                    name="message" 
+                                    rows="4" 
+                                    required 
+                                    placeholder="Tell us a bit about what you're working on..."
+                                    class="w-full px-4 py-3 rounded-xl bg-brand-surface border border-brand-border text-sm text-brand-heading placeholder:text-brand-body/50 focus:outline-none focus:ring-2 focus:ring-brand-sage focus:border-transparent transition resize-none"
+                                ></textarea>
+                            </div>
+                            <button 
+                                type="submit" 
+                                class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-brand-dark text-white text-sm font-bold hover:bg-brand-sage transition-colors shadow-sm"
+                            >
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 6. Simple Footer -->
+    <footer class="border-t border-brand-border bg-white">
+        <div class="max-w-6xl mx-auto px-5 sm:px-8">
+            <div class="footer-bottom">
+                <span class="copy">© 2026 GT. All Rights Reserved.</span>
+                <ul class="footer-links">
+                    <li><a href="/privacy/">Privacy Policy</a></li>
+                    <li><div id="teconsent" style="display:inline-block !important;"></div></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Toast Message -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-brand-dark text-white px-5 py-3.5 rounded-2xl shadow-xl flex items-center gap-3 border border-white/10">
+            <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span class="text-sm font-medium">Message sent! Thank you for reaching out.</span>
+        </div>
+    </div>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Contact form submission with confirmation toast
+        const contactForm = document.getElementById('contact-form');
+        const toast = document.getElementById('toast');
+        let toastTimeout;
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            contactForm.reset();
+
+            // Show toast
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        });
+    </script>
+<div id="consent_blackbar"></div>
+</body>
+</html>
